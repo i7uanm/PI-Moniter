@@ -6,9 +6,7 @@
 
 PI Moniter is a native **Utilities** process for PixInsight on Windows. It observes changes to selected main views, writes a local journal and can display the session as an interactive diagram. Recording leaves your image pixels and history position untouched.
 
-![Example workflow showing image cards, a mask connection and process details](docs/workflow.png)
-
-*Dashboard edition with synthetic demonstration images. A dotted link identifies the mask used by the selected operation.*
+![C92 · Carina — simplified V1 workflow](docs/workflow.png)
 
 ## Choose a download
 

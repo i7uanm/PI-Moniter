@@ -6,9 +6,7 @@
 
 PI Moniter 是 Windows 上的 PixInsight 原生 **Utilities** 进程。它监听选定主视图的变动，记录 PI 历史，还可以将处理过程展示为可交互的流程图。采集不会修改原图像素，也不会来回切换历史位置。
 
-![双语工作台中的图像节点、蒙版连线和处理详情](docs/workflow-zh.png)
-
-*工作台界面使用合成示例。虚线指向使用该蒙版的调用。*
+![C92 · Carina 的 V1 简化流程](docs/workflow-zh.png)
 
 ## 下载哪个版本
 
