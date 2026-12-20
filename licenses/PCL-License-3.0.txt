@@ -1,0 +1,255 @@
+===============================================================================
+
+Certain components of this software are released under the PixInsight Class
+Library License Version 3.0.
+
+The terms of this license apply to the following source code files:
+
+- All C++ and JavaScript source code files included in the following
+  installation directories and their subdirectories, recursively:
+
+      src/bootstrap
+      src/pcl
+      include/pcl
+      include/pjsr (except include/pjsr/3rdparty)
+
+- All scripts released under the PixInsight Class Library License. This
+  includes most scripts on the src/scripts installation directory.
+
+- Any other source code file explicitly released under the PixInsight Class
+  Library License Version 3.0.
+
+This license grants no rights on the binary executable code included in this
+software, including the PixInsight core application, the PixInsight update
+system, the PixInsight installers, and all modules included in the PixInsight
+distribution. Those components are governed by the PixInsight End User
+License Agreement and by section 2 of this license.
+
+Files copyrighted by third parties are governed by the licenses indicated in
+those files or in accompanying license files.
+
+===============================================================================
+
+PixInsight Class Library License
+Version 3.0, 25 November 2026
+
+Copyright (c) 2003-2026, Pleiades Astrophoto S.L. All Rights Reserved.
+
+Pleiades Astrophoto S.L. publishes the source code of the PixInsight Class
+Library (PCL), the PixInsight JavaScript Runtime (PJSR) and other components to
+allow developers to extend the PixInsight platform. This License permits the
+use of that source code for that purpose only.
+
+1. Definitions
+
+   "Licensor" means Pleiades Astrophoto S.L.
+
+   "PixInsight" means the PixInsight core application, together with all of
+   its components and updates, as distributed by the Licensor.
+
+   "PixInsight Module" means a shared library designed to be loaded and
+   executed exclusively by PixInsight through its module interface.
+
+   "PixInsight Script" means a program designed to be executed exclusively by
+   the JavaScript runtime of PixInsight.
+
+   "PixInsight Extension" means a PixInsight Module or a PixInsight Script.
+
+   "Software" means the source code and documentation that the Licensor
+   publishes under this License, as identified by a notice in each file or in
+   an accompanying file, in whole or in part and in any form, including
+   modified versions, derivative works, translations to other programming
+   languages, and object and executable code built from any of them by anyone
+   other than the Licensor.
+
+2. Scope
+
+   This License grants rights only on the Software. It grants no rights on
+   any binary executable code distributed by the Licensor, including the
+   PixInsight core application, the PixInsight update system, the PixInsight
+   installers, and the PixInsight Modules included in the PixInsight
+   distribution, even when the corresponding source code is published under
+   this License. Those components, and all other components of PixInsight not
+   published under this License, are proprietary software governed by the
+   PixInsight End User License Agreement.
+
+   In addition to the terms of that agreement, you may not:
+
+   a. Use those components, in whole or in part, for any of the purposes
+      forbidden by section 7 of this License.
+
+   b. Load, host or execute those components, including the PixInsight
+      Modules included in the PixInsight distribution, with any software
+      other than PixInsight.
+
+   c. Circumvent, disable or interfere with their license verification, code
+      signing or any other security mechanism.
+
+3. License Grant
+
+   Subject to the terms and conditions of this License, the Licensor grants
+   you a worldwide, royalty-free, non-exclusive, non-transferable license to
+   use, reproduce, modify and distribute the Software, in source and binary
+   forms, solely for developing, building, testing, distributing and running
+   PixInsight Extensions (the "Permitted Purpose"). The Permitted Purpose
+   includes tools used exclusively for the development, testing and
+   benchmarking of PixInsight Extensions.
+
+   Each recipient of the Software receives this license directly from the
+   Licensor. You may not sublicense the Software. All rights not expressly
+   granted by this License are reserved by the Licensor.
+
+4. Restrictions
+
+   Any use of the Software outside the Permitted Purpose is not licensed. In
+   particular, and without limitation, you may not:
+
+   a. Use, incorporate or link the Software, or any part of it, in any
+      application, library, framework, plugin, service or other software that
+      is not a PixInsight Extension, or that is designed to run, in whole or
+      in part, without PixInsight.
+
+   b. Translate, port or adapt the Software, or any part of it, to any other
+      programming language, framework or platform, except as part of a
+      PixInsight Extension.
+
+   c. Use the Software, or any part of it, in any software other than
+      PixInsight that loads, hosts or executes PixInsight Extensions,
+      including the modules and scripts included in the PixInsight
+      distribution, or that implements, emulates or replaces, in whole or in
+      part, the interfaces between PixInsight and PixInsight Extensions.
+
+   d. Make the functionality of the Software available to software running
+      outside PixInsight, either directly or through a PixInsight Extension,
+      including, but not limited to, exported functions, inter-process
+      communication and network services. This restriction does not apply to
+      images, files and other data produced by PixInsight Extensions.
+
+   e. Distribute modified versions of the Software, except as part of the
+      source or binary code of a PixInsight Extension, or to submit
+      contributions to the Licensor.
+
+   f. Use the Software to circumvent, disable or interfere with the license
+      verification, code signing or any other security mechanism of
+      PixInsight.
+
+   g. Reverse engineer, decompile or disassemble PixInsight or any other
+      binary executable code distributed by the Licensor, except to the extent
+      that applicable law expressly permits it notwithstanding this
+      limitation.
+
+5. PixInsight Extensions
+
+   Within the Permitted Purpose, you may develop open-source and closed-source,
+   free and commercial PixInsight Extensions, and distribute them under terms
+   of your choice, provided that those terms grant no rights on the Software
+   beyond those granted by this License.
+
+6. Conditions
+
+   Distribution of the Software, in whole or in part and in any form,
+   including as part of a PixInsight Extension, is permitted provided that the
+   following conditions are met:
+
+   a. Distributions in source form must retain the above copyright notice and
+      the complete text of this License.
+
+   b. Distributions in binary form must reproduce the above copyright notice
+      and the complete text of this License in the documentation and/or other
+      materials provided with the distribution.
+
+   c. Neither the names "PixInsight" and "Pleiades Astrophoto" nor the names of
+      their contributors may be used to endorse or promote products derived
+      from the Software without specific prior written permission.
+
+   d. All products derived from the Software, in any form whatsoever, must
+      reproduce the following acknowledgment in the end-user documentation
+      and/or other materials provided with the product:
+
+      "This product is based on software from the PixInsight project, developed
+      by Pleiades Astrophoto and its contributors (https://pixinsight.com/)."
+
+      Alternatively, if that is where third-party acknowledgments normally
+      appear, this acknowledgment must be reproduced in the product itself.
+
+7. Machine Learning
+
+   The use of the Software in whole or in part, in both source and binary
+   forms, is strictly forbidden for:
+
+   a. Training machine learning systems, including, but not limited to,
+      language models, generative models, artificial intelligence systems, or
+      automated code generation systems.
+
+   b. Inclusion in training datasets or corpora for machine learning systems,
+      including, but not limited to, language models and generative models.
+
+   c. Providing API services that incorporate or derive from the Software for
+      automated code generation.
+
+   This restriction applies to all commercial or non-profit entities and
+   expressly includes use via APIs, wrappers, or third-party tools.
+
+8. Third-Party Components
+
+   Some files included with the Software are copyrighted by third parties and
+   released under their own licenses, as indicated in those files or in
+   accompanying license files. Those files are governed by their respective
+   licenses, and this License does not restrict any rights that those licenses
+   grant.
+
+   Where the license of a third-party component included in a binary
+   component distributed by the Licensor requires it, the Licensor permits
+   the modification and reverse engineering of that binary component to the
+   extent, and for the sole purposes, that such license requires.
+
+9. Contributions
+
+   Unless otherwise agreed in writing, by submitting a contribution to the
+   Licensor for inclusion in the Software, you grant the Licensor a perpetual,
+   irrevocable, worldwide, royalty-free, non-exclusive license to use,
+   reproduce, modify, distribute and relicense your contribution, including
+   under future versions of this License and under other terms.
+
+10. Termination
+
+   Any breach of this License automatically terminates all rights granted to
+   you by this License. Your rights can only be reinstated by explicit written
+   permission from the Licensor. Termination does not affect the rights of
+   third parties who received PixInsight Extensions from you in compliance with
+   this License.
+
+11. License Versions
+
+   Each release of the Software is governed by the version of this License
+   under which the Licensor publishes it.
+
+12. Exceptions
+
+   Exceptions to this License require explicit written permission from the
+   Licensor. For written permission, please contact info@pixinsight.com.
+
+13. Severability
+
+   If any provision of this License is held to be unenforceable, the remaining
+   provisions remain in full force, and the unenforceable provision shall be
+   enforced to the maximum extent permitted by applicable law. Nothing in this
+   License limits any rights that, under applicable law, cannot be restricted
+   by contract.
+
+14. Governing Law and Jurisdiction
+
+   This License is governed by the laws of Spain. Any dispute arising from
+   this License shall be submitted to the exclusive jurisdiction of the courts
+   of the city of Valencia, Spain.
+
+THE SOFTWARE IS PROVIDED BY PLEIADES ASTROPHOTO AND ITS CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL PLEIADES ASTROPHOTO OR ITS CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, BUSINESS INTERRUPTION; PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; AND LOSS OF USE, DATA OR PROFITS) HOWEVER CAUSED
+AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THE
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

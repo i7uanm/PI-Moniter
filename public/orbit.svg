@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+<defs>
+<pattern id="field" patternUnits="userSpaceOnUse" width="397" height="306">
+<path fill="none" stroke="#afd1ee" opacity=".42" stroke-linecap="round" stroke-width="1.65" d="M30 91h.1M72 33h.1M167 205h.1M120 187h.1M305 17h.1M330 288h.1M310 112h.1M259 83h.1M47 244h.1M351 178h.1M97 293h.1M144 123h.1M172 5h.1M295 214h.1M318 218h.1M363 71h.1"/>
+</pattern></defs>
+<rect width="1440" height="900" fill="url(#field)"/>
+<g fill="none" stroke="#6b93bb" opacity=".2" transform="rotate(-26 720 450)">
+<ellipse cx="720" cy="450" rx="640" ry="198"/>
+<ellipse cx="720" cy="450" rx="750" ry="256"/>
+<circle cx="720" cy="450" r="412" stroke-dasharray="4 7"/>
+<circle cx="720" cy="450" r="496"/><circle cx="720" cy="450" r="510"/>
+</g>
+<g fill="#87ccdb"><path d="M260 334q1 11 13 12-12 1-13 12-1-11-13-12 12-1 13-12M1186 519q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9"/><circle cx="1046" cy="163" r="3"/><circle cx="466" cy="728" r="3"/></g></svg>

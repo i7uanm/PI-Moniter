@@ -1,0 +1,9 @@
+{
+  "name": "pi-moniter",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "description": "Local PixInsight history recorder and optional workflow viewer",
+  "scripts": {"test": "node --test bridge/tests/*.test.mjs", "start": "node --no-warnings local.mjs"},
+  "engines": {"node": ">=22.17"}
+}

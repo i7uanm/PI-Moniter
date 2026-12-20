@@ -1,0 +1,278 @@
+.pif-root {
+  --pif-ink: #f1f4f9;
+  --pif-secondary: #a5adbf;
+  --pif-accent: #78dac7;
+  --pif-edge: #374153;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--pif-ink);
+  background: #10141b;
+  font: 14px/1.4 system-ui,"Microsoft YaHei UI",sans-serif;
+  container: pif / inline-size;
+}
+.pif-root *, .pif-root *::before, .pif-root *::after { box-sizing: border-box; }
+.pif-root [hidden] { display: none !important; }
+.pif-root button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pif-root :focus-visible { outline: 2px solid var(--pif-accent); outline-offset: 3px; }
+.pif-root .pif-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background-image: radial-gradient(circle at 1px 1px, #303745 1px, transparent 1.25px);
+  background-size: 24px 24px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
+  cursor: grab;
+  outline-offset: -3px;
+}
+.pif-root .pif-board, .pif-root .pif-wires, .pif-root .pif-chips {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  transform-origin: top left;
+}
+.pif-root .pif-wires { pointer-events: none; }
+.pif-root .pif-line { fill: none; stroke: #78dac7; stroke-width: 1.8; opacity: .84; stroke-linejoin: round; }
+.pif-root .pif-line[data-state="waiting"] { stroke: #8491a8; stroke-dasharray: 5 6; opacity: .62; }
+.pif-root .pif-line[data-state="running"] { stroke-dasharray: 6 5; }
+.pif-root .pif-line[data-state="error"] { stroke: #ec9683; }
+.pif-root .pif-chip {
+  position: absolute;
+  display: block;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid #345752;
+  border-radius: 7px;
+  background: #17282a;
+  color: #a6e5d8;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 0 0 3px #10141b;
+}
+.pif-root .pif-node {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  grid-template-rows: 132px 50px;
+  grid-template-columns: minmax(0, 1fr);
+  width: 238px;
+  height: 184px;
+  overflow: hidden;
+  border: 1px solid var(--pif-edge);
+  border-radius: 12px;
+  background: #1d232e;
+  box-shadow: 0 5px 15px #0003;
+  cursor: grab;
+  touch-action: none;
+  transition: border-color .14s, box-shadow .14s;
+}
+.pif-root .pif-node[data-state="running"] { border-color: #70bbcc; }
+.pif-root .pif-node[data-state="error"] { border-color: #be776e; }
+.pif-root .pif-node:hover, .pif-root .pif-node:focus-visible {
+  z-index: 1;
+  border-color: var(--pif-accent);
+  box-shadow: 0 0 0 2px #78dac720, 0 7px 18px #0004;
+}
+.pif-root .pif-thumb {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: #0a0e14;
+  color: var(--pif-secondary);
+}
+.pif-root .pif-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+.pif-root .pif-fallback svg { width: 26px; height: 26px; opacity: .6; }
+.pif-root .pif-photo {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0e14;
+  object-fit: contain;
+  cursor: zoom-in;
+  -webkit-user-drag: none;
+}
+.pif-root .pif-expand {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 27px;
+  height: 27px;
+  border-radius: 6px;
+  border: 1px solid #ffffff21;
+  background: #0a0f18bf;
+  color: var(--pif-ink);
+  pointer-events: none;
+}
+.pif-root .pif-expand svg { width: 16px; height: 16px; }
+.pif-root .pif-foot {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 13px;
+  gap: 10px;
+}
+.pif-root .pif-state {
+  display: block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--pif-accent);
+}
+.pif-root [data-state="waiting"] .pif-state { background: #8793a9; }
+.pif-root [data-state="running"] .pif-state { background: #8ad9ff; box-shadow: 0 0 0 4px #8ad9ff20; }
+.pif-root [data-state="error"] .pif-state { background: #ffa48a; }
+.pif-root .pif-name {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 19px;
+  font-weight: 550;
+}
+.pif-root .pif-grabbing, .pif-root .pif-grabbing * { cursor: grabbing; }
+.pif-root .pif-controls {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  width: max-content;
+  left: 16px;
+  bottom: 14px;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid #384151;
+  border-radius: 11px;
+  background: #1b212cef;
+  color: var(--pif-ink);
+  box-shadow: 0 4px 16px #0003;
+  backdrop-filter: blur(12px);
+}
+.pif-root .pif-controls button {
+  gap: 6px;
+  height: 34px;
+  min-width: 34px;
+  padding-inline: 8px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.pif-root .pif-controls button:hover, .pif-root .pif-controls button:focus-visible {
+  background: #313947;
+  color: var(--pif-accent);
+}
+.pif-root .pif-controls .pif-pct { width: 58px; font-variant-numeric: tabular-nums; }
+.pif-root .pif-divider { width: 1px; height: 18px; background: #3b4454; margin-inline: 4px; }
+.pif-root .pif-hint {
+  position: absolute;
+  right: 16px;
+  bottom: 23px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  color: var(--pif-secondary);
+  background: #10141be0;
+  font-size: 12px;
+  pointer-events: none;
+}
+.pif-root .pif-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--pif-secondary);
+  pointer-events: none;
+}
+@container pif (max-width: 660px) {
+  .pif-root .pif-hint {
+    top: 7px;
+    right: 50%;
+    bottom: auto;
+    transform: translateX(50%);
+    white-space: nowrap;
+    font-size: 0;
+    animation: pif-hint 5s ease-out forwards;
+  }
+  .pif-root .pif-hint::before { content: '双指缩放 · 拖动节点 · 点击看大图'; font-size: 12px; }
+  .pif-root .pif-controls { left: 50%; transform: translateX(-50%); bottom: 10px; }
+  .pif-root .pif-controls button { height: 40px; min-width: 36px; white-space: nowrap; }
+}
+@keyframes pif-hint { 0%,75% { opacity: 1; } 100% { opacity: 0; } }
+@container pif (max-width: 340px) {
+  .pif-root .pif-controls button span { display: none; }
+  .pif-root .pif-controls button { padding-inline: 5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pif-root .pif-line[data-state="running"] { animation: pif-moving 1s linear infinite; }
+  @keyframes pif-moving { to { stroke-dashoffset: -22; } }
+}
+.pif-root .pif-star{
+  display:flex;position:absolute;z-index:2;opacity:0;pointer-events:none;
+  transform:scale(var(--pif-star-scale,1));transform-origin:top left;width:30px;height:30px;
+  border-radius:7px;background:#0b111be6;color:#ffe2a5;border:1px solid #ffe2a555;
+}
+.pif-root .pif-node:hover+.pif-star,.pif-root .pif-node:focus-visible+.pif-star,
+.pif-root .pif-star:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1;pointer-events:auto}
+.pif-root .pif-star:is(:hover,[aria-pressed=true]) svg{fill:#ffca65;color:#ffca65}
+.pif-root .pif-star[aria-pressed=true]{background:#32230e;border-color:#f2c36b}
+.pif-root .pif-node[aria-current] .pif-thumb .pif-flag{left:50%;transform:translateX(-50%) scale(var(--pif-flag-scale,1));transform-origin:center top}
+.pif-root .pif-node:is(:hover,:focus-visible,[aria-current]) .pif-thumb .pif-mask-info,
+.pif-root .pif-node:has(+.pif-star:hover) .pif-thumb .pif-mask-info{top:50px;left:6px;max-width:78%}
+.pif-root .pif-arrange{
+  position:absolute;bottom:calc(100% + 9px);right:0;width:198px;padding:5px;border-radius:10px;
+  background:#19212d;border:1px solid #455167;box-shadow:0 10px 30px #0007
+}
+.pif-root .pif-arrange button.pif-option{width:100%;height:auto;display:grid;gap:2px;justify-items:start;justify-content:stretch;padding:9px 10px;text-align:left}
+.pif-root .pif-arrange small{font-size:12px;color:var(--pif-secondary)}
+@media(hover:none){
+ .pif-root .pif-star{opacity:.9;pointer-events:auto}
+ .pif-root .pif-node .pif-thumb .pif-mask-info{top:50px;left:6px}
+}

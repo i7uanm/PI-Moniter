@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PI Moniter · Astrophotography workspace</title><meta name="theme-color" content="#10141b">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/flow.css"><link rel="stylesheet" href="/compare.css">
+<link rel="stylesheet" href="/process.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header>
+<div class="brand"><img src="mark.svg" width="36" height="36" alt=""><strong>PI Moniter</strong></div>
+<nav aria-label="Workspace" id="nav">
+<button data-tab="console"><i data-i="log"></i>Console</button>
+<button data-tab="graph"><i data-i="flow"></i>Workflow</button>
+<button data-tab="compare"><i data-i="diff"></i>Compare</button>
+</nav>
+<div class="connection"><select id="language" aria-label="Language / 语言" title="Language / 语言"><option value="en">English</option><option value="zh">简体中文</option></select><span id="connected" role="status">Connecting</span><button id="reload" title="Sync now" aria-label="Sync now"><i data-i="sync"></i></button><button id="logout" hidden title="Sign out" aria-label="Sign out"><i data-i="out"></i></button></div>
+</header>
+<main id="app" hidden>
+<section class="headline">
+<div class="job"><select id="project" aria-label="Select job"></select><i data-i="arrow"></i></div>
+<span id="state"></span><span class="time" id="updated"></span>
+</section>
+<div id="bridge" hidden>
+  <strong id="piState" role="status"></strong>
+  <span id="piActivity"></span>
+  <time id="piSync"></time>
+</div>
+<div id="console" class="page">
+<div class="viewer">
+<div class="row filmbar">
+  <div class="switch" role="group" aria-label="Preview source">
+    <button id="overview" aria-pressed="true">AI overview <span id="nImages"></span></button>
+    <button id="outputs" aria-pressed="false">Calls · <span id="filmSource">Process</span> <span id="nOutputs"></span></button>
+  </div>
+  <button id="inspect" hidden>Call details <i data-i="next"></i></button>
+</div>
+<div class="canvas">
+<button id="picture" aria-label="Enlarge current image"><img id="mainPic" alt=""></button>
+<span class="placeholder" id="noPic">Waiting for a preview</span>
+<button class="float" id="expand" title="Open preview" aria-label="Open preview"><i data-i="expand"></i></button>
+</div>
+<div class="caption"><strong id="caption"></strong><button id="last"><i data-i="follow"></i><span>Follow latest</span></button></div>
+<div id="strip" aria-label="Processed images"></div>
+</div>
+<aside class="progress">
+<div class="phase"><div class="row"><strong id="phase"></strong><b id="pct"></b></div><progress max="100" value="0" aria-label="AI stage progress"></progress>
+<button id="latestCall" hidden><span></span><i data-i="next"></i></button></div>
+<div class="row stream"><h2>Activity</h2><select id="eventFilter" aria-label="Filter events"><option value="all">All</option><option value="overview">Overview</option><option value="calls">Calls</option></select><button id="sort">Newest first</button></div>
+<div id="events"></div>
+</aside>
+</div>
+<div id="graph" class="page" hidden>
+  <div class="graphbar">
+    <div class="switch" role="group" aria-label="Workflow detail">
+      <button id="general" aria-pressed="true">AI overview</button>
+      <button id="detailed" aria-pressed="false">Calls · <span id="graphSource">Process</span> <span id="nCalls"></span></button>
+    </div>
+    <select id="branch" aria-label="Filter by view or mask" hidden></select>
+    <span id="graphInfo"></span>
+    <button id="followCall" hidden>Latest call</button>
+    <button id="fold" hidden>Hide details</button>
+    <button id="fileCode" type="button" hidden title="Browse all source code in this file">Code</button>
+    <button id="closeImport" type="button" hidden>Back to live</button>
+    <div class="graph-actions">
+    <button id="showAll" type="button" title="Clear star and restore the full workflow" aria-label="Clear star and show all" hidden>★ Show all</button>
+    <button id="filesButton" type="button" aria-label="Import or export workflow" title="Import or export workflow">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 14v6h16v-6M12 16V3m-5 5 5-5 5 5"/></svg><span>Import / export</span>
+    </button>
+    <div id="routeSettings">
+      <button id="routeButton" type="button" aria-controls="routePanel" aria-expanded="false" aria-label="Workflow settings" title="Workflow settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="m9.5 2-.6 2.6-2 .9-2.4-1.2-2.3 4 2.1 1.8v3.8l-2.1 1.8 2.3 4 2.4-1.2 2 .9.6 2.6h5l.6-2.6 2-.9 2.4 1.2 2.3-4-2.1-1.8v-3.8l2.1-1.8-2.3-4-2.4 1.2-2-.9-.6-2.6z"/>
+          <circle cx="12" cy="12" r="3.4"/>
+        </svg>
+        <span>Settings</span>
+      </button>
+      <section id="routePanel" aria-label="Workflow settings" hidden>
+          <p>Star an image to trace its inputs. Click the star again to restore all branches.</p>
+          <fieldset class="route-style">
+            <legend>Other branches</legend>
+            <label><input type="radio" name="routeStyle" value="dim"><span>Dim</span></label>
+            <label><input type="radio" name="routeStyle" value="hide" checked><span>Hide</span></label>
+          </fieldset>
+      </section>
+    </div>
+    </div>
+  </div>
+  <dialog id="filePanel" aria-label="Workflow file">
+    <div class="row"><h2>Workflow file</h2><button id="fileClose" aria-label="Close">×</button></div>
+    <p id="fileSummary"></p>
+    <label><input id="includeThumbs" type="checkbox" checked> Include thumbnails</label>
+    <label><input id="includeCode" type="checkbox" checked> Include full Process / Script source</label>
+    <div id="fileCoverage"></div>
+    <p id="fileHint"></p>
+    <div class="file-actions"><button id="fileImport">Import workflow</button><button id="fileExport">Export workflow</button></div>
+    <input id="filePicker" type="file" accept=".json,.piflow,application/json" hidden>
+    <div id="fileMessage" role="status"></div>
+  </dialog>
+  <div id="stage">
+    <div id="board"></div>
+    <aside id="detail" hidden>
+      <div class="move">
+        <button id="prev" aria-label="Previous call">‹</button>
+        <select id="calls" aria-label="Choose a process call"></select>
+        <button id="next" aria-label="Next call">›</button>
+      </div>
+      <div id="props"></div>
+    </aside>
+  </div>
+</div><div id="compare" class="page" hidden></div>
+</main>
+<div id="gate" hidden>
+<div class="auth">
+<img src="/mark.svg" alt="" width="54"><h1>Connect to workspace</h1>
+<p>Open PI Moniter on the imaging computer or use a one-time pairing code. Pairing grants access to all jobs.</p>
+<form id="signin"><label for="code">Pairing code</label><div class="inputline"><input id="code" autocomplete="one-time-code" spellcheck="false" placeholder="12-character code" required maxlength="24"><button type="submit">Connect</button></div></form>
+<div role="alert" id="loginError"></div><details><summary>Get a pairing code</summary><p>Generate a code on the imaging computer. Each code expires after three minutes and works once.</p></details>
+</div>
+</div>
+<div id="empty" hidden><h2>Waiting for a session</h2><p>Start a capture in PixInsight or add an overview to this local workspace.</p></div>
+<dialog id="zoom"><div class="row"><b id="zoomName"></b><button id="actual">Actual size</button><button id="close" aria-label="Close image"><i data-i="close"></i></button></div><div id="loupe"><img id="big" alt=""></div></dialog>
+<div id="warn" role="alert" hidden></div>
+</body></html>

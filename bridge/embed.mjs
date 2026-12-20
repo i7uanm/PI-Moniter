@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {Script} from 'node:vm';
+const src=['source.jsh','collector.js','snapshot.js'].map(p=>readFileSync(new URL('src/'+p,import.meta.url),'utf8')).join('\n');
+new Script('(function(){\n'+src+'\n})()');
+if(src.includes(')PIMJS"'))throw Error('Unexpected raw string delimiter');
+const parts=[];
+for(let i=0;i<src.length;i+=3500)parts.push('R"PIMJS('+src.slice(i,i+3500)+')PIMJS"');
+const icon=readFileSync(new URL('../public/mark.svg',import.meta.url),'utf8');
+if(icon.includes(')PIMSVG"'))throw Error('Unexpected icon delimiter');
+writeFileSync(process.argv[2],'#pragma once\nstatic const char* const PI_MONITER_JS =\n'+parts.join('\n')+';\nstatic const char* const PI_MONITER_ICON = R"PIMSVG('+icon+')PIMSVG";\n');

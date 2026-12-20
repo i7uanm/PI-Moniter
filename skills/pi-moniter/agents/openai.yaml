@@ -1,0 +1,4 @@
+interface:
+  display_name: "PI Moniter"
+  short_description: "Inspect PixInsight sessions and update local workflows"
+  default_prompt: "Use $pi-moniter to inspect my local PixInsight recording and report the latest verified step."
